@@ -15,7 +15,7 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-6" data-layer="nav">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#D63B2D] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#6D42E5] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         {content.skipToContent}
       </a>
@@ -28,7 +28,7 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
           href="#hero"
           className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-white"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#D63B2D] font-mono text-[11px] font-bold text-white">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#6D42E5] font-mono text-[11px] font-bold text-white">
             MA
           </span>
           <span className="font-heading text-xs font-bold tracking-wider text-white sm:text-sm">
@@ -52,9 +52,9 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="hidden items-center gap-1.5 rounded-full border border-[#F25444]/35 bg-[#F25444]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#FF897D] transition-colors hover:border-[#F25444]/60 hover:text-white lg:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-[#9D7BFF]/35 bg-[#9D7BFF]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#C8B6FF] transition-colors hover:border-[#9D7BFF]/60 hover:text-white lg:inline-flex"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F25444]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
             <span>{content.availability}</span>
           </a>
 
@@ -69,7 +69,7 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
               aria-pressed={locale === 'fr'}
               className={`rounded-full px-2 py-0.5 transition-colors ${
                 locale === 'fr'
-                  ? 'bg-[#D63B2D] font-semibold text-white'
+                  ? 'bg-[#6D42E5] font-semibold text-white'
                   : 'text-[#A1A1AE] hover:text-white'
               }`}
             >
@@ -81,7 +81,7 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
               aria-pressed={locale === 'en'}
               className={`rounded-full px-2 py-0.5 transition-colors ${
                 locale === 'en'
-                  ? 'bg-[#D63B2D] font-semibold text-white'
+                  ? 'bg-[#6D42E5] font-semibold text-white'
                   : 'text-[#A1A1AE] hover:text-white'
               }`}
             >
@@ -107,8 +107,8 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
           id="mobile-nav-panel"
           className="mx-auto mt-2 max-w-4xl rounded-2xl border border-white/10 bg-[#0E0E14]/95 p-4 shadow-2xl backdrop-blur-md md:hidden"
         >
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#F25444]/35 bg-[#F25444]/10 px-3 py-1 font-mono text-[11px] text-[#FF897D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F25444]" aria-hidden="true" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#9D7BFF]/35 bg-[#9D7BFF]/10 px-3 py-1 font-mono text-[11px] text-[#C8B6FF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
             <span>{content.availability}</span>
           </div>
           <ul className="flex flex-col gap-1">

@@ -57,7 +57,7 @@ export function Contact({ content }: ContactProps) {
         >
           <a
             href={`mailto:${content.email}`}
-            className="break-all font-mono text-sm font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-[#F25444] sm:text-base"
+            className="break-all font-mono text-sm font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-[#9D7BFF] sm:text-base"
           >
             {content.email}
           </a>
@@ -65,7 +65,7 @@ export function Contact({ content }: ContactProps) {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 rounded-md bg-[#D63B2D] px-4 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#C03124]"
+            className="inline-flex items-center gap-2 rounded-md bg-[#6D42E5] px-4 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#5B33CC]"
           >
             {copied ? (
               <>
@@ -93,9 +93,9 @@ export function Contact({ content }: ContactProps) {
             href={content.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0B10] px-4 py-2.5 font-mono text-xs text-[#E4E4EC] transition-colors hover:border-[#F25444]/50 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0B10] px-4 py-2.5 font-mono text-xs text-[#E4E4EC] transition-colors hover:border-[#9D7BFF]/50 hover:text-white"
           >
-            <Github className="h-4 w-4 text-[#F25444]" aria-hidden="true" />
+            <Github className="h-4 w-4 text-[#9D7BFF]" aria-hidden="true" />
             <span>{content.githubLabel}</span>
           </a>
 
@@ -103,18 +103,18 @@ export function Contact({ content }: ContactProps) {
             href={content.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0B10] px-4 py-2.5 font-mono text-xs text-[#E4E4EC] transition-colors hover:border-[#F25444]/50 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0B10] px-4 py-2.5 font-mono text-xs text-[#E4E4EC] transition-colors hover:border-[#9D7BFF]/50 hover:text-white"
           >
-            <Linkedin className="h-4 w-4 text-[#F25444]" aria-hidden="true" />
+            <Linkedin className="h-4 w-4 text-[#9D7BFF]" aria-hidden="true" />
             <span>{content.linkedinLabel}</span>
           </a>
 
           <a
             href={content.cvUrl}
             download={content.cvFilename}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#F25444]/40 bg-[#F25444]/10 px-4 py-2.5 font-mono text-xs font-semibold text-[#FFD5D0] transition-colors hover:border-[#F25444] hover:bg-[#F25444]/20 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#9D7BFF]/40 bg-[#8B5CF6]/12 px-4 py-2.5 font-mono text-xs font-semibold text-[#DDD2FF] transition-colors hover:border-[#9D7BFF] hover:bg-[#8B5CF6]/22 hover:text-white"
           >
-            <Download className="h-4 w-4 text-[#F25444]" aria-hidden="true" />
+            <Download className="h-4 w-4 text-[#9D7BFF]" aria-hidden="true" />
             <span>{content.cvLabel}</span>
           </a>
         </div>

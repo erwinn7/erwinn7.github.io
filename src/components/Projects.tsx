@@ -33,8 +33,8 @@ export function Projects({ content }: ProjectsProps) {
         className="card-surface rounded-xl p-5 sm:p-7 lg:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 rounded border border-[#F25444]/35 bg-[#F25444]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF897D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F25444]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded border border-[#9D7BFF]/35 bg-[#9D7BFF]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8B6FF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
             {featured.badge}
           </span>
           <span className="font-mono text-[11px] text-[#9C9CA8]">{featured.meta}</span>
@@ -55,7 +55,7 @@ export function Projects({ content }: ProjectsProps) {
               href={featured.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#D63B2D] px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#C03124]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#6D42E5] px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#5B33CC]"
             >
               <span>{featured.liveLabel}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function Projects({ content }: ProjectsProps) {
               href={featured.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-xs font-medium text-[#E4E4EC] transition-colors hover:border-[#F25444]/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-xs font-medium text-[#E4E4EC] transition-colors hover:border-[#9D7BFF]/50 hover:text-white"
             >
               <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{featured.repoLabel}</span>
@@ -83,7 +83,7 @@ export function Projects({ content }: ProjectsProps) {
               className="rounded-lg border border-white/8 bg-[#0A0A0F]/90 px-4 py-3.5 text-center"
             >
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-heading text-xl font-bold text-[#F25444] sm:text-2xl">
+              <dd className="font-heading text-xl font-bold text-[#9D7BFF] sm:text-2xl">
                 {stat.value}
               </dd>
               <p className="mt-1 text-[11px] leading-snug text-[#9C9CA8]">{stat.label}</p>
@@ -117,7 +117,7 @@ export function Projects({ content }: ProjectsProps) {
                   onClick={() => setActiveTabId(tab.id)}
                   className={`rounded-md px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
                     selected
-                      ? 'bg-[#D63B2D] font-semibold text-white'
+                      ? 'bg-[#6D42E5] font-semibold text-white'
                       : 'border border-white/10 bg-[#0B0B10] text-[#B8B8C6] hover:border-white/25 hover:text-white'
                   }`}
                 >
@@ -151,7 +151,7 @@ export function Projects({ content }: ProjectsProps) {
                     {tab.points.map((point, idx) => (
                       <li key={idx} className="flex gap-2.5">
                         <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25444]"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9D7BFF]"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -171,7 +171,7 @@ export function Projects({ content }: ProjectsProps) {
                         href={tab.codeSnippet.repoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#FF897D] hover:text-white"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#C8B6FF] hover:text-white"
                       >
                         GitHub
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function Projects({ content }: ProjectsProps) {
             className="card-surface flex min-w-0 scroll-mt-24 flex-col justify-between rounded-xl p-5 sm:p-6"
           >
             <div>
-              <span className="inline-block rounded border border-[#F25444]/30 bg-[#F25444]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FF897D]">
+              <span className="inline-block rounded border border-[#9D7BFF]/30 bg-[#9D7BFF]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C8B6FF]">
                 {project.badge}
               </span>
               <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-white">
@@ -224,7 +224,7 @@ export function Projects({ content }: ProjectsProps) {
                 {project.bullets.map((bullet, idx) => (
                   <li key={idx} className="flex gap-2">
                     <span
-                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#F25444]"
+                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#9D7BFF]"
                       aria-hidden="true"
                     />
                     <span>{bullet}</span>
@@ -249,7 +249,7 @@ export function Projects({ content }: ProjectsProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#FF897D] transition-colors hover:text-white"
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#C8B6FF] transition-colors hover:text-white"
               >
                 <span>{project.repoLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

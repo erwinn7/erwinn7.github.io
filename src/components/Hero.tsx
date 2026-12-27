@@ -14,8 +14,8 @@ export function Hero({ content, availability }: HeroProps) {
     >
       {/* Mobile / tablet availability pill (visible when hidden in navbar < lg) */}
       <div className="mb-4 flex justify-start lg:hidden" data-layer="hero-availability">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#F25444]/35 bg-[#F25444]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#FF897D]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#F25444]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#9D7BFF]/35 bg-[#9D7BFF]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#C8B6FF]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
           {availability}
         </span>
       </div>
@@ -43,14 +43,14 @@ export function Hero({ content, availability }: HeroProps) {
 
           <h1
             data-layer="hero-name"
-            className="inline-block bg-[#E24637] px-4 py-1.5 font-display text-5xl font-bold uppercase leading-none tracking-wide text-white shadow-[0_12px_40px_rgba(226,70,55,0.28)] sm:px-5 sm:py-2 sm:text-6xl lg:text-7xl"
+            className="inline-block bg-[#6D42E5] px-4 py-1.5 font-display text-5xl font-bold uppercase leading-none tracking-wide text-white shadow-[0_12px_40px_rgba(109,66,229,0.32)] sm:px-5 sm:py-2 sm:text-6xl lg:text-7xl"
           >
             {content.name}
           </h1>
 
           <div className="mt-5" data-layer="hero-role">
             <span className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#121218] px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#E4E4EC]">
-              <span className="h-2 w-2 rounded-full bg-[#F25444]" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
               {content.role}
             </span>
           </div>
@@ -73,14 +73,14 @@ export function Hero({ content, availability }: HeroProps) {
           <div className="mt-6 flex flex-wrap items-center gap-3" data-layer="hero-ctas">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-md bg-[#D63B2D] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#C03124]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#6D42E5] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#5B33CC]"
             >
               <span>{content.primaryCta}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <a
               href="#projets"
-              className="inline-flex items-center rounded-md border border-white/15 bg-[#121218] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8F0] transition-colors hover:border-[#F25444]/50 hover:text-white"
+              className="inline-flex items-center rounded-md border border-white/15 bg-[#121218] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8F0] transition-colors hover:border-[#9D7BFF]/50 hover:text-white"
             >
               {content.secondaryCta}
             </a>
@@ -96,7 +96,7 @@ export function Hero({ content, availability }: HeroProps) {
                 <dt className="sr-only">{metric.label}</dt>
                 <dd
                   className={`font-heading text-xl font-bold tracking-tight sm:text-2xl ${
-                    metric.accent ? 'text-[#F25444]' : 'text-white'
+                    metric.accent ? 'text-[#9D7BFF]' : 'text-white'
                   }`}
                 >
                   {metric.value}
@@ -113,7 +113,7 @@ export function Hero({ content, availability }: HeroProps) {
             data-layer="hero-portrait"
             className="relative w-full max-w-[300px] sm:max-w-[320px]"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-white/10 bg-[#E44A3B] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-white/10 bg-gradient-to-b from-[#6B42E0] to-[#4E2BB8] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
               {/* Subtle architectural grid inside the coral portrait frame */}
               <div
                 aria-hidden="true"
@@ -185,7 +185,7 @@ export function Hero({ content, availability }: HeroProps) {
               {/* Bottom caption strip */}
               <div className="absolute inset-x-3 bottom-3 flex items-center justify-center rounded-sm border border-white/15 bg-[#0A0A0E]/92 px-3 py-1.5 backdrop-blur-sm">
                 <span className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4F4F6]">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25444]" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
                   {content.portraitStatus}
                 </span>
               </div>
@@ -203,7 +203,7 @@ export function Hero({ content, availability }: HeroProps) {
                 className="border-t border-white/10 pt-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#F25444]">
+                  <span className="font-mono text-xs font-semibold text-[#9D7BFF]">
                     {item.number}
                   </span>
                   <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#8F8F9E]">

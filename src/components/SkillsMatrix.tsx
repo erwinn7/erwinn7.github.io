@@ -43,7 +43,7 @@ export function SkillsMatrix({ content }: SkillsMatrixProps) {
           aria-pressed={selectedFilter === 'all'}
           className={`rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
             selectedFilter === 'all'
-              ? 'bg-[#D63B2D] font-semibold text-white'
+              ? 'bg-[#6D42E5] font-semibold text-white'
               : 'border border-white/10 bg-[#101016] text-[#B4B4C2] hover:border-white/25 hover:text-white'
           }`}
         >
@@ -60,7 +60,7 @@ export function SkillsMatrix({ content }: SkillsMatrixProps) {
               aria-pressed={active}
               className={`rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
                 active
-                  ? 'bg-[#D63B2D] font-semibold text-white'
+                  ? 'bg-[#6D42E5] font-semibold text-white'
                   : 'border border-white/10 bg-[#101016] text-[#B4B4C2] hover:border-white/25 hover:text-white'
               }`}
             >
@@ -79,7 +79,7 @@ export function SkillsMatrix({ content }: SkillsMatrixProps) {
             className="card-surface flex min-w-0 flex-col rounded-xl p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded border border-[#F25444]/30 bg-[#F25444]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FF897D]">
+              <span className="rounded border border-[#9D7BFF]/30 bg-[#8B5CF6]/12 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C8B6FF]">
                 {domain.title}
               </span>
               <span className="font-mono text-[11px] text-[#8A8A9A]">{domain.code}</span>
@@ -99,13 +99,13 @@ export function SkillsMatrix({ content }: SkillsMatrixProps) {
                     target={skill.external ? '_blank' : undefined}
                     rel={skill.external ? 'noreferrer' : undefined}
                     title={`${content.proofPrefix} ${skill.proofLabel}`}
-                    className="inline-flex shrink-0 items-center gap-1 rounded border border-white/10 bg-[#0A0A0F] px-2 py-0.5 font-mono text-[10px] text-[#C8C8D6] transition-colors hover:border-[#F25444]/50 hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1 rounded border border-white/10 bg-[#0A0A0F] px-2 py-0.5 font-mono text-[10px] text-[#C8C8D6] transition-colors hover:border-[#9D7BFF]/50 hover:text-white"
                   >
                     <span className="max-w-[165px] truncate">{skill.proofLabel}</span>
                     {skill.external ? (
-                      <ArrowUpRight className="h-3 w-3 shrink-0 text-[#F25444]" aria-hidden="true" />
+                      <ArrowUpRight className="h-3 w-3 shrink-0 text-[#9D7BFF]" aria-hidden="true" />
                     ) : (
-                      <Link2 className="h-3 w-3 shrink-0 text-[#F25444]" aria-hidden="true" />
+                      <Link2 className="h-3 w-3 shrink-0 text-[#9D7BFF]" aria-hidden="true" />
                     )}
                   </a>
                 </li>

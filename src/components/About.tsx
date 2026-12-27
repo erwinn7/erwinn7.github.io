@@ -26,7 +26,7 @@ export function About({ content }: AboutProps) {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-layer="about-journey">
             {content.journeyBadges.map((item) => (
               <div key={item.place} className="card-surface rounded-lg p-3.5">
-                <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#F25444]">
+                <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#9D7BFF]">
                   <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{item.step}</span>
                 </div>
@@ -44,14 +44,14 @@ export function About({ content }: AboutProps) {
 
           <blockquote
             data-layer="about-quote"
-            className="border-l-2 border-[#F25444] bg-[#111117]/70 py-3 pl-4 pr-3 text-sm italic leading-relaxed text-[#E4E4EC]"
+            className="border-l-2 border-[#9D7BFF] bg-[#111117]/70 py-3 pl-4 pr-3 text-sm italic leading-relaxed text-[#E4E4EC]"
           >
             {content.quote}
           </blockquote>
 
           {/* Education */}
           <div id="education" className="scroll-mt-24 space-y-3" data-layer="about-education">
-            <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#F25444]">
+            <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#9D7BFF]">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               {content.educationTitle}
             </h3>
@@ -71,7 +71,7 @@ export function About({ content }: AboutProps) {
           {/* Languages & Interests */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-layer="about-meta">
             <div className="card-surface rounded-lg p-4">
-              <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#F25444]">
+              <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#9D7BFF]">
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                 {content.languagesTitle}
               </h3>
@@ -86,7 +86,7 @@ export function About({ content }: AboutProps) {
             </div>
 
             <div className="card-surface rounded-lg p-4">
-              <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#F25444]">
+              <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#9D7BFF]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 {content.interestsTitle}
               </h3>
@@ -106,7 +106,7 @@ export function About({ content }: AboutProps) {
 
         {/* Right column: Experience Timeline */}
         <div className="min-w-0 lg:col-span-7" data-layer="about-timeline">
-          <h3 className="mb-5 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#F25444]">
+          <h3 className="mb-5 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#9D7BFF]">
             <Briefcase className="h-4 w-4" aria-hidden="true" />
             {content.timelineTitle}
           </h3>
@@ -121,11 +121,11 @@ export function About({ content }: AboutProps) {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[31px] top-5 h-2.5 w-2.5 rounded-full border-2 border-[#070709] bg-[#F25444]"
+                  className="absolute -left-[31px] top-5 h-2.5 w-2.5 rounded-full border-2 border-[#070709] bg-[#9D7BFF]"
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="font-heading text-base font-semibold text-white">{exp.role}</h4>
-                  <span className="font-mono text-[11px] text-[#F25444]">{exp.period}</span>
+                  <span className="font-mono text-[11px] text-[#9D7BFF]">{exp.period}</span>
                 </div>
                 <p className="mt-1 font-mono text-xs text-[#C2C2CE]">
                   {exp.company} <span className="text-[#787886]">· {exp.location}</span>
@@ -133,7 +133,7 @@ export function About({ content }: AboutProps) {
                 <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#A6A6B4] sm:text-[13px]">
                   {exp.bullets.map((bullet, bIdx) => (
                     <li key={bIdx} className="flex gap-2">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#F25444]/80" aria-hidden="true" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#9D7BFF]/80" aria-hidden="true" />
                       <span>{bullet}</span>
                     </li>
                   ))}
