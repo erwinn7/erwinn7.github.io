@@ -270,7 +270,7 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
     }
   }, [phase, reducedMotion, buildLayer, clearScheduledTimers, revealAllImmediately]);
 
-  // IntersectionObserver for scroll-driven layer construction
+  // IntersectionObserver + scroll scan for bulletproof scroll-driven layer construction
   useEffect(() => {
     if (
       reducedMotion ||
@@ -280,6 +280,22 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
     ) {
       return;
     }
+
+    const scanViewportLayers = () => {
+      const layers = getAllLayerElements();
+      let stagger = 0;
+      for (const el of layers) {
+        const id = el.dataset.layer;
+        if (!id || builtSetRef.current.has(id) || engineRef.current.activeLayers.has(id)) {
+          continue;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 24 && rect.bottom > -24) {
+          buildLayer(el, stagger * (speedRef.current === 2 ? 40 : 75));
+          stagger += 1;
+        }
+      }
+    };
 
     const layers = getAllLayerElements();
     const observer = new IntersectionObserver(
@@ -292,11 +308,11 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
           if (!id || builtSetRef.current.has(id) || engineRef.current.activeLayers.has(id)) {
             continue;
           }
-          buildLayer(el, stagger * (speedRef.current === 2 ? 45 : 85));
+          buildLayer(el, stagger * (speedRef.current === 2 ? 40 : 75));
           stagger += 1;
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' },
     );
 
     for (const el of layers) {
@@ -306,7 +322,15 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    return () => observer.disconnect();
+    scanViewportLayers();
+    window.addEventListener('scroll', scanViewportLayers, { passive: true });
+    window.addEventListener('resize', scanViewportLayers, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', scanViewportLayers);
+      window.removeEventListener('resize', scanViewportLayers);
+    };
   }, [phase, reducedMotion, buildLayer]);
 
   // End-of-page smiley detector & gentle mouse tracking
@@ -328,7 +352,7 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
       const nearBottom = docBottom >= totalHeight - 240;
 
       if (nearBottom) {
-        const card = contactEl.querySelector<HTMLElement>('[data-layer="contact-card"]');
+        const card = contactEl.querySelector<HTMLElement>('[data-contact-card="true"]');
         const rect = card?.getBoundingClientRect();
         const isDesktop = window.innerWidth >= 1080;
         engineRef.current.smileyMode = true;
@@ -372,7 +396,11 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!touring) return;
 
-    const cancelOnGesture = (e: Event) => {
+    const cancelOnScrollOrTouch = () => {
+      stopTour();
+    };
+
+    const cancelOnPointerDown = (e: Event) => {
       if (e.target instanceof HTMLElement && e.target.closest('[data-control-bar="true"]')) {
         return;
       }
@@ -389,15 +417,15 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    window.addEventListener('wheel', cancelOnGesture, { passive: true });
-    window.addEventListener('touchstart', cancelOnGesture, { passive: true });
-    window.addEventListener('pointerdown', cancelOnGesture, { passive: true });
+    window.addEventListener('wheel', cancelOnScrollOrTouch, { passive: true });
+    window.addEventListener('touchstart', cancelOnScrollOrTouch, { passive: true });
+    window.addEventListener('pointerdown', cancelOnPointerDown, { passive: true });
     window.addEventListener('keydown', cancelOnKey);
 
     return () => {
-      window.removeEventListener('wheel', cancelOnGesture);
-      window.removeEventListener('touchstart', cancelOnGesture);
-      window.removeEventListener('pointerdown', cancelOnGesture);
+      window.removeEventListener('wheel', cancelOnScrollOrTouch);
+      window.removeEventListener('touchstart', cancelOnScrollOrTouch);
+      window.removeEventListener('pointerdown', cancelOnPointerDown);
       window.removeEventListener('keydown', cancelOnKey);
     };
   }, [touring, stopTour]);
@@ -412,21 +440,23 @@ export function AnimationProvider({ children }: { children: ReactNode }) {
     touringRef.current = true;
     setTouring(true);
     let lastTime = performance.now();
+    let currentY = window.scrollY;
 
     const step = (now: number) => {
       if (!touringRef.current) return;
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.min(0.1, Math.max(0.008, (now - lastTime) / 1000));
       lastTime = now;
 
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (window.scrollY >= maxScroll - 4) {
+      if (currentY >= maxScroll - 4) {
         stopTour();
         return;
       }
 
-      // Smooth constant speed: ~220 px/s at 1x, ~440 px/s at 2x
-      const pxPerSec = speedRef.current === 2 ? 440 : 220;
-      window.scrollBy({ top: pxPerSec * dt, behavior: 'auto' });
+      // Smooth constant speed: 280 px/s at 1x, 560 px/s at 2x (instant bypasses CSS smooth-scroll lag)
+      const pxPerSec = speedRef.current === 2 ? 560 : 280;
+      currentY = Math.min(maxScroll, currentY + pxPerSec * dt);
+      window.scrollTo({ top: Math.round(currentY), behavior: 'instant' as ScrollBehavior });
       tourRafRef.current = requestAnimationFrame(step);
     };
 

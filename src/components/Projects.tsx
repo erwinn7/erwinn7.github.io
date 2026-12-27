@@ -28,11 +28,9 @@ export function Projects({ content }: ProjectsProps) {
       </div>
 
       {/* Featured Big Card with Tabs: Tracce PWA */}
-      <article
-        data-layer="project-featured"
-        className="card-surface rounded-xl p-5 sm:p-7 lg:p-8"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <article className="card-surface rounded-xl p-5 sm:p-7 lg:p-8">
+        <div data-layer="project-featured-header">
+          <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 rounded border border-[#9D7BFF]/35 bg-[#9D7BFF]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8B6FF]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
             {featured.badge}
@@ -70,6 +68,7 @@ export function Projects({ content }: ProjectsProps) {
               <span>{featured.repoLabel}</span>
             </a>
           </div>
+        </div>
         </div>
 
         {/* 4 Verified Project Stats */}

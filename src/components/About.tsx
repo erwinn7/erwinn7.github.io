@@ -105,8 +105,11 @@ export function About({ content }: AboutProps) {
         </div>
 
         {/* Right column: Experience Timeline */}
-        <div className="min-w-0 lg:col-span-7" data-layer="about-timeline">
-          <h3 className="mb-5 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#9D7BFF]">
+        <div className="min-w-0 lg:col-span-7">
+          <h3
+            data-layer="about-timeline-title"
+            className="mb-5 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#9D7BFF]"
+          >
             <Briefcase className="h-4 w-4" aria-hidden="true" />
             {content.timelineTitle}
           </h3>

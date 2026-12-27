@@ -12,7 +12,7 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-6" data-layer="nav">
+    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-6">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#6D42E5] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
@@ -22,6 +22,7 @@ export function Navbar({ content, locale, onToggleLocale }: NavbarProps) {
 
       <nav
         aria-label="Navigation principale"
+        data-layer="nav"
         className="mx-auto flex max-w-4xl items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0D0D12]/85 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-4"
       >
         <a

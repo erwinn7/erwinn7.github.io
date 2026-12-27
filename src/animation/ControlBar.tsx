@@ -44,9 +44,9 @@ export function ControlBar({ labels }: { labels: ControlBarLabels }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 18 }}
         transition={{ duration: 0.25 }}
-        className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-fit -translate-x-1/2 rounded-full border border-white/12 bg-[#0D0D14]/92 px-3 py-1.5 shadow-[0_10px_36px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        className="fixed bottom-3 left-1/2 z-50 max-w-[calc(100vw-1rem)] -translate-x-1/2 rounded-full border border-white/12 bg-[#0D0D14]/94 px-2.5 py-1.5 shadow-[0_10px_36px_rgba(0,0,0,0.75)] backdrop-blur-md sm:px-3.5"
       >
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Colored cursor dots */}
           <div className="hidden items-center -space-x-1 sm:flex" aria-hidden="true">
             {AGENT_DOTS.map((color) => (
@@ -59,10 +59,10 @@ export function ControlBar({ labels }: { labels: ControlBarLabels }) {
           </div>
 
           {/* Layer counter + progress track */}
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <span
               data-testid="layer-counter"
-              className="whitespace-nowrap font-mono text-[11px] font-medium text-[#E4E4EE]"
+              className="whitespace-nowrap font-mono text-[10px] font-medium text-[#E4E4EE] sm:text-[11px]"
             >
               {phase === 'intro-burst' && builtCount === 0
                 ? labels.scanning
@@ -79,7 +79,7 @@ export function ControlBar({ labels }: { labels: ControlBarLabels }) {
             </div>
           </div>
 
-          <span className="h-3.5 w-px bg-white/12" aria-hidden="true" />
+          <span className="hidden h-3.5 w-px bg-white/12 sm:block" aria-hidden="true" />
 
           {/* Guided tour button */}
           <button
@@ -87,10 +87,10 @@ export function ControlBar({ labels }: { labels: ControlBarLabels }) {
             data-testid="tour-toggle-btn"
             onClick={toggleTour}
             aria-pressed={touring}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 font-mono text-[10px] font-semibold transition-colors sm:gap-1.5 sm:px-2.5 sm:text-[11px] ${
               touring
                 ? 'bg-[#0D99FF] text-white'
-                : 'bg-white/[0.06] text-[#E4E4F0] hover:bg-[#6D42E5] hover:text-white'
+                : 'bg-white/[0.07] text-[#E4E4F0] hover:bg-[#6D42E5] hover:text-white'
             }`}
           >
             {touring ? (
@@ -100,8 +100,8 @@ export function ControlBar({ labels }: { labels: ControlBarLabels }) {
               </>
             ) : (
               <>
-                <Compass className="h-3 w-3" aria-hidden="true" />
-                <span>{labels.tour}</span>
+                <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="whitespace-nowrap">{labels.tour}</span>
               </>
             )}
           </button>

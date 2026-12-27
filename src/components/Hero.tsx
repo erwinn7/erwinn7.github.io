@@ -56,7 +56,7 @@ export function Hero({ content, availability }: HeroProps) {
         <div className="min-w-0 md:col-span-6 lg:col-span-5">
           <p
             data-layer="hero-greeting"
-            className="font-script -mb-2 ml-1 text-2xl font-bold text-[#F4F4F6] sm:text-3xl"
+            className="font-script relative z-10 mb-1.5 ml-1 text-2xl font-bold text-[#F4F4F6] sm:text-3xl"
             style={{ transform: 'rotate(-2deg)', transformOrigin: 'left bottom' }}
           >
             {content.greeting}
@@ -68,7 +68,7 @@ export function Hero({ content, availability }: HeroProps) {
               reducedMotion
                 ? undefined
                 : {
-                    y: [0, -5, 0],
+                    y: [0, 4, 0],
                     rotate: [-0.45, 0.45, -0.45],
                   }
             }

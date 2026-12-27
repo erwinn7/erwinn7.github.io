@@ -38,17 +38,19 @@ export function Contact({ content }: ContactProps) {
       </p>
 
       <div
-        data-layer="contact-card"
+        data-contact-card="true"
         className="card-surface mx-auto max-w-3xl rounded-2xl px-5 py-10 text-center sm:px-10 sm:py-14"
       >
-        <p className="kicker">{content.kicker}</p>
-        <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
-          <span className="block">{content.titleLine1}</span>
-          <span className="block">{content.titleLine2}</span>
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#A8A8B6] sm:text-[15px]">
-          {content.subtitle}
-        </p>
+        <div data-layer="contact-header">
+          <p className="kicker">{content.kicker}</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <span className="block">{content.titleLine1}</span>
+            <span className="block">{content.titleLine2}</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#A8A8B6] sm:text-[15px]">
+            {content.subtitle}
+          </p>
+        </div>
 
         {/* Email + Copy Button */}
         <div
