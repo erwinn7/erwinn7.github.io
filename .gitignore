@@ -1,0 +1,24 @@
+# OS & éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dépendances & builds
+node_modules/
+dist/
+.vite/
+playwright-report/
+test-results/
+*.log
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# Sources de référence locales (CV original avec téléphone, vidéo tierce, prompt)
+reference/
+CV-Meldi-AHISSOU.pdf
+portfolio.mp4
+prompt-portfolio-claude-code.md
