@@ -49,6 +49,23 @@ Part de travail calculée à partir de `git shortlog` (tous les e-mails `Erwinn7
 | **knowYourCountry_Benin** | — | — | — | **Vide** | — |
 | **test** | — | — | — | **Vide** | — |
 
+### 2b. Dépôts publics de camarades où tu as contribué (trouvés via commits/événements/README)
+
+| Dépôt | Ce que fait vraiment le code | Stack | Ta part | État | Démo |
+|---|---|---|---|---|---|
+| **youneshimi/Embeddings-Evals-en-Csharp** | **Cafélune** : assistant IA de support client en RAG + suite d'évaluations (embeddings `bge-m3`, génération `llama3.2`, juge `qwen2.5:7b`, comparaison de prompts v1/v2 contre l'injection, traces Arize Phoenix, tests unitaires/API). | C# / .NET (7 projets), Angular, TypeScript, Docker Compose, Ollama, Arize Phoenix | **Binôme** (crédité dans le README : « Projet réalisé par Younes et Meldi » ; commits regroupés sur le compte de Younes) | **Complet et très propre** (tests auto, rapport de comparaison, présentation) | Local via Docker (pas en ligne) |
+| **youneshimi/health-tracking-project** | Plateforme de suivi de santé fullstack avec chaîne DevOps/SRE complète (CI/CD, K8s, monitoring, IaC). | React, Node.js/Express, MySQL, Docker, Kubernetes, Prometheus, **Grafana**, Loki, Terraform (**AWS**), GitHub Actions | **Groupe** (branche `SCRUM-40` + implication sur PR docker/k8s/tests) | Complet d'après le code | Local via Docker / K8s |
+| **nde-arnauld/scontri** | Application desktop de gestion d'événements (comptes, création/participation d'événements, MVC + DAO). | Java (Swing), MySQL, JDBC, BCrypt | **Binôme — majoritaire** (23/35 commits) | Complet d'après le code | Non (desktop Java) |
+| **vaprez/Hackathon_2024** | Application de gestion de flotte de véhicules (API, mobile, base de données). | Python (API, EasyOCR), React Native / Expo, PostgreSQL, Docker Compose | **Groupe** (4 participants, 14/60 commits sur l'API : CO₂, distance, défauts véhicule) | Prototype hackathon | Non |
+| **youneshimi/TP1_BD_Projet** | Base de données relationnelle « Écosystème de la recherche » : schéma, vues, rôles/privilèges, triggers/fonctions, génération de données, optimisation. | PostgreSQL, PL/pgSQL, Python (Faker) | **Binôme** (5/29 commits) | Complet + rapport PDF | Non (SQL) |
+| **MhandAMRANE/devops-todo-app** | App Todo conteneurisée + pipeline CI/CD GitHub Actions. | Node.js/Express, HTML/JS, Docker, GitHub Actions | **Binôme — majoritaire** (5/6 commits, création du pipeline) | Fonctionne en local | Non |
+| **Robin-Boissay/DistanceClicker** | Jeu Unity 2D/3D avec ML-Agents et Firebase. | C#, Unity, Firebase, ML-Agents | **Groupe** (5/99 commits : joueur, animations, Google Services) | En cours / groupe | Non |
+
+> [!NOTE]
+> `MhandAMRANE/Plateforme-de-gestion-de-datasets-scientifiques` (Python, PostgreSQL, **MongoDB**, Docker) apparaît dans les dépôts de M'hand, sans commit ni mention de ton nom : à confirmer avant de l'attribuer.
+>
+> Sécurité sur les dépôts de camarades : `youneshimi/health-tracking-project` contient un `k8s/secret.yaml` avec un `JWT_SECRET` en dur ; `Robin-Boissay/DistanceClicker` contient `google-services.json`. `youneshimi/Embeddings-Evals-en-Csharp` ne présente aucune fuite repérée.
+
 ---
 
 ## 3. Trois projets phares proposés
