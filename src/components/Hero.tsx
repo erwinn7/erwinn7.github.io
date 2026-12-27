@@ -1,5 +1,8 @@
+import { useState, type MouseEvent } from 'react';
+import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import type { PortfolioContent } from '../content';
+import { useAnimationEngine } from '../animation/AnimationContext';
 
 interface HeroProps {
   content: PortfolioContent['hero'];
@@ -7,6 +10,24 @@ interface HeroProps {
 }
 
 export function Hero({ content, availability }: HeroProps) {
+  const { reducedMotion } = useAnimationEngine();
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  function handleAvatarMove(e: MouseEvent<HTMLElement>) {
+    if (reducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: Number((-ny * 8).toFixed(2)),
+      ry: Number((nx * 8).toFixed(2)),
+    });
+  }
+
+  function handleAvatarLeave() {
+    setTilt({ rx: 0, ry: 0 });
+  }
+
   return (
     <section
       id="hero"
@@ -41,12 +62,30 @@ export function Hero({ content, availability }: HeroProps) {
             {content.greeting}
           </p>
 
-          <h1
+          <motion.h1
             data-layer="hero-name"
-            className="inline-block bg-[#6D42E5] px-4 py-1.5 font-display text-5xl font-bold uppercase leading-none tracking-wide text-white shadow-[0_12px_40px_rgba(109,66,229,0.32)] sm:px-5 sm:py-2 sm:text-6xl lg:text-7xl"
+            animate={
+              reducedMotion
+                ? undefined
+                : {
+                    y: [0, -5, 0],
+                    rotate: [-0.45, 0.45, -0.45],
+                  }
+            }
+            transition={
+              reducedMotion
+                ? undefined
+                : {
+                    duration: 5.4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }
+            }
+            whileHover={reducedMotion ? undefined : { scale: 1.025, rotate: -0.9 }}
+            className="inline-block bg-[#6D42E5] px-4 py-1.5 font-display text-5xl font-bold uppercase leading-none tracking-wide text-white shadow-[0_14px_42px_rgba(109,66,229,0.34)] sm:px-5 sm:py-2 sm:text-6xl lg:text-7xl"
           >
             {content.name}
-          </h1>
+          </motion.h1>
 
           <div className="mt-5" data-layer="hero-role">
             <span className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#121218] px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#E4E4EC]">
@@ -107,69 +146,146 @@ export function Hero({ content, availability }: HeroProps) {
           </dl>
         </div>
 
-        {/* Column 2: Portrait on Coral Red Backdrop (neutral editorial placeholder) */}
-        <div className="flex justify-center md:col-span-6 lg:col-span-4 lg:pt-8">
-          <figure
+        {/* Column 2: Animated Stylized Avatar Card on Violet Backdrop */}
+        <div
+          className="flex justify-center md:col-span-6 lg:col-span-4 lg:pt-8"
+          style={{ perspective: '900px' }}
+        >
+          <motion.figure
             data-layer="hero-portrait"
+            onMouseMove={handleAvatarMove}
+            onMouseLeave={handleAvatarLeave}
+            animate={
+              reducedMotion
+                ? undefined
+                : {
+                    y: [0, -7, 0],
+                    rotateX: tilt.rx,
+                    rotateY: tilt.ry,
+                  }
+            }
+            transition={
+              reducedMotion
+                ? undefined
+                : {
+                    y: { duration: 6.4, repeat: Infinity, ease: 'easeInOut' },
+                    rotateX: { type: 'spring', stiffness: 180, damping: 20 },
+                    rotateY: { type: 'spring', stiffness: 180, damping: 20 },
+                  }
+            }
             className="relative w-full max-w-[300px] sm:max-w-[320px]"
+            style={{ transformStyle: 'preserve-3d' }}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-white/10 bg-gradient-to-b from-[#6B42E0] to-[#4E2BB8] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-              {/* Subtle architectural grid inside the coral portrait frame */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-white/14 bg-gradient-to-b from-[#6B42E0] via-[#5933C8] to-[#3E2094] shadow-[0_24px_60px_rgba(0,0,0,0.68),0_0_48px_rgba(109,66,229,0.22)]">
+              {/* Architectural coordinate grid */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 opacity-20"
                 style={{
                   backgroundImage:
-                    'linear-gradient(to right, rgba(7,7,9,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(7,7,9,0.35) 1px, transparent 1px)',
+                    'linear-gradient(to right, rgba(7,7,11,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(7,7,11,0.4) 1px, transparent 1px)',
                   backgroundSize: '28px 28px',
                 }}
               />
 
-              {/* Stylized neutral silhouette + editorial monogram ready for reference/photo.jpg */}
+              {/* Subtle top luminous halo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-[#C8B6FF]/25 blur-3xl"
+              />
+
+              {/* Finished editorial geometric avatar */}
               <svg
                 viewBox="0 0 320 400"
                 className="relative h-full w-full"
                 role="img"
-                aria-label={`Meldi AHISSOU — ${content.portraitPlaceholderCaption}`}
+                aria-label={content.portraitAriaLabel}
               >
                 <defs>
-                  <linearGradient id="portraitShade" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#121218" stopOpacity="0.92" />
-                    <stop offset="100%" stopColor="#070709" stopOpacity="1" />
+                  <linearGradient id="avatarBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#14141F" stopOpacity="0.96" />
+                    <stop offset="100%" stopColor="#07070C" stopOpacity="1" />
+                  </linearGradient>
+                  <linearGradient id="avatarRing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#F4F4F6" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#C8B6FF" stopOpacity="0.08" />
                   </linearGradient>
                 </defs>
-                {/* Crisp subtle corner registration ticks */}
+
+                {/* Registration corner ticks */}
                 <path
                   d="M18 34 V18 H34 M286 18 H302 V34 M18 366 V382 H34 M286 382 H302 V366"
-                  stroke="#070709"
-                  strokeOpacity="0.35"
+                  stroke="#FFFFFF"
+                  strokeOpacity="0.28"
                   strokeWidth="1.5"
                   fill="none"
                 />
-                {/* Head */}
-                <circle cx="160" cy="146" r="54" fill="url(#portraitShade)" />
-                {/* Shoulders / collar silhouette */}
+
+                {/* Animated orbital rings around the avatar emblem */}
+                <g className="avatar-orbit">
+                  <circle
+                    cx="160"
+                    cy="154"
+                    r="86"
+                    fill="none"
+                    stroke="url(#avatarRing)"
+                    strokeWidth="1.2"
+                    strokeDasharray="6 8"
+                  />
+                  <circle cx="246" cy="154" r="3.5" fill="#F4F4F6" fillOpacity="0.85" />
+                </g>
+
+                <g className="avatar-orbit-reverse">
+                  <circle
+                    cx="160"
+                    cy="154"
+                    r="108"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.16"
+                    strokeWidth="1"
+                    strokeDasharray="2 12"
+                  />
+                  <circle cx="52" cy="154" r="2.5" fill="#C8B6FF" fillOpacity="0.9" />
+                </g>
+
+                {/* Minimalist silhouette shoulders & collar */}
                 <path
-                  d="M52 400 C56 306, 98 256, 160 256 C222 256, 264 306, 268 400 Z"
-                  fill="url(#portraitShade)"
+                  d="M48 400 C54 304, 98 254, 160 254 C222 254, 266 304, 272 400 Z"
+                  fill="url(#avatarBody)"
                 />
-                {/* Subtle geometric tie/collar accent */}
+                {/* Crisp white shirt V-collar & subtle tie geometry */}
                 <path
-                  d="M140 258 L160 296 L180 258"
+                  d="M134 256 L160 302 L186 256"
                   stroke="#F4F4F6"
-                  strokeOpacity="0.22"
+                  strokeOpacity="0.34"
                   strokeWidth="2"
                   fill="none"
                 />
-                {/* Monogram */}
+                <path
+                  d="M160 278 L154 306 L160 338 L166 306 Z"
+                  fill="#9D7BFF"
+                  fillOpacity="0.42"
+                />
+
+                {/* Stylized head medallion with MA monogram */}
+                <circle
+                  cx="160"
+                  cy="154"
+                  r="58"
+                  fill="url(#avatarBody)"
+                  stroke="#C8B6FF"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.5"
+                />
                 <text
                   x="160"
-                  y="156"
+                  y="167"
                   textAnchor="middle"
                   fill="#F4F4F6"
-                  fillOpacity="0.2"
+                  fillOpacity="0.86"
                   fontFamily="Oswald, sans-serif"
-                  fontSize="36"
+                  fontSize="40"
                   fontWeight="700"
                   letterSpacing="4"
                 >
@@ -177,12 +293,7 @@ export function Hero({ content, availability }: HeroProps) {
                 </text>
               </svg>
 
-              {/* Top subtle placeholder badge */}
-              <div className="absolute right-3 top-3 rounded-sm bg-[#0A0A0E]/75 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#D8D8E4] backdrop-blur-sm">
-                {content.portraitPlaceholderCaption}
-              </div>
-
-              {/* Bottom caption strip */}
+              {/* Bottom status strip */}
               <div className="absolute inset-x-3 bottom-3 flex items-center justify-center rounded-sm border border-white/15 bg-[#0A0A0E]/92 px-3 py-1.5 backdrop-blur-sm">
                 <span className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4F4F6]">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9D7BFF]" aria-hidden="true" />
@@ -190,7 +301,7 @@ export function Hero({ content, availability }: HeroProps) {
                 </span>
               </div>
             </div>
-          </figure>
+          </motion.figure>
         </div>
 
         {/* Column 3: 3 Numbered Strengths + Stack Preview */}

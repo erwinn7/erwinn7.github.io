@@ -117,7 +117,7 @@ export interface PortfolioContent {
     primaryCta: string;
     secondaryCta: string;
     portraitStatus: string;
-    portraitPlaceholderCaption: string;
+    portraitAriaLabel: string;
     metrics: HeroMetric[];
     highlights: HeroHighlight[];
     stackPreview: string[];
@@ -155,6 +155,16 @@ export interface PortfolioContent {
     allFilterLabel: string;
     proofPrefix: string;
     domains: SkillDomain[];
+  };
+  animation: {
+    skip: string;
+    scanning: string;
+    layersUnit: string;
+    tour: string;
+    stopTour: string;
+    replay: string;
+    close: string;
+    speedLabel: string;
   };
   contact: {
     sectionIndex: string;
@@ -237,7 +247,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       primaryCta: 'Me contacter',
       secondaryCta: 'Explorer les projets',
       portraitStatus: 'France · Master Fullstack',
-      portraitPlaceholderCaption: 'Portrait à venir',
+      portraitAriaLabel: 'Avatar géométrique de Meldi AHISSOU',
       metrics: [
         { value: '3 ans', label: 'Expérience dev & IT', accent: true },
         { value: '5', label: 'Expériences en entreprise' },
@@ -640,6 +650,16 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         },
       ],
     },
+    animation: {
+      skip: "Passer l'animation",
+      scanning: 'Analyse de la page…',
+      layersUnit: 'calques',
+      tour: 'Visite guidée',
+      stopTour: 'Stop',
+      replay: 'Rejouer',
+      close: 'Fermer la barre',
+      speedLabel: 'Vitesse',
+    },
     contact: {
       sectionIndex: '// 04.00 SEC_CONTACT',
       kicker: 'CONTACT DIRECT',
@@ -696,7 +716,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       primaryCta: 'Get in touch',
       secondaryCta: 'Explore projects',
       portraitStatus: 'France · Fullstack MSc',
-      portraitPlaceholderCaption: 'Portrait coming soon',
+      portraitAriaLabel: 'Geometric avatar of Meldi AHISSOU',
       metrics: [
         { value: '3 yrs', label: 'Dev & IT experience', accent: true },
         { value: '5', label: 'Industry roles' },
@@ -1098,6 +1118,16 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           ],
         },
       ],
+    },
+    animation: {
+      skip: 'Skip animation',
+      scanning: 'Scanning page…',
+      layersUnit: 'layers',
+      tour: 'Guided tour',
+      stopTour: 'Stop',
+      replay: 'Replay',
+      close: 'Close control bar',
+      speedLabel: 'Speed',
     },
     contact: {
       sectionIndex: '// 04.00 SEC_CONTACT',
