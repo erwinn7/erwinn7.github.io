@@ -18,7 +18,7 @@ test-results/
 !.env.example
 
 # Sources de référence locales (CV original avec téléphone, vidéo tierce, prompt)
-reference/
-CV-Meldi-AHISSOU.pdf
-portfolio.mp4
-prompt-portfolio-claude-code.md
+/reference/
+/CV-Meldi-AHISSOU.pdf
+/portfolio.mp4
+/prompt-portfolio-claude-code.md
