@@ -190,11 +190,11 @@ function drawSelectionBox(
 }
 
 export function CursorCanvas() {
-  const { reducedMotion, phase, engineRef } = useAnimationEngine();
+  const { reducedMotion, engineRef } = useAnimationEngine();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    if (reducedMotion || phase === 'skipped') return;
+    if (reducedMotion) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -382,9 +382,9 @@ export function CursorCanvas() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, [reducedMotion, phase, engineRef]);
+  }, [reducedMotion, engineRef]);
 
-  if (reducedMotion || phase === 'skipped') return null;
+  if (reducedMotion) return null;
 
   return (
     <canvas

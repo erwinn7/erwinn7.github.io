@@ -1,4 +1,4 @@
-export type AnimPhase = 'intro-burst' | 'intro-build' | 'active' | 'done' | 'skipped' | 'reduced';
+export type AnimPhase = 'intro-burst' | 'intro-build' | 'active' | 'done' | 'reduced';
 export type AnimSpeed = 1 | 2;
 
 export interface ActiveLayerBox {

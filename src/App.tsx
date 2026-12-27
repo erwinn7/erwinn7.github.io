@@ -9,7 +9,6 @@ import { Contact } from './components/Contact';
 import { AnimationProvider } from './animation/AnimationContext';
 import { CursorCanvas } from './animation/CursorCanvas';
 import { IntroOverlay } from './animation/IntroOverlay';
-import { ControlBar } from './animation/ControlBar';
 
 function getInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'fr';
@@ -44,20 +43,9 @@ export function App() {
         </main>
         <Contact content={content.contact} />
 
-        {/* Collaborative construction engine: single <canvas>, intro overlay & bottom bar */}
-        <IntroOverlay skipLabel={content.animation.skip} scanningLabel={content.animation.scanning} />
+        {/* Collaborative construction engine: single <canvas> & short intro overlay */}
+        <IntroOverlay scanningLabel={content.animation.scanning} />
         <CursorCanvas />
-        <ControlBar
-          labels={{
-            layersUnit: content.animation.layersUnit,
-            scanning: content.animation.scanning,
-            tour: content.animation.tour,
-            stopTour: content.animation.stopTour,
-            replay: content.animation.replay,
-            close: content.animation.close,
-            speedLabel: content.animation.speedLabel,
-          }}
-        />
       </div>
     </AnimationProvider>
   );

@@ -1,17 +1,7 @@
 import { test, expect } from '@playwright/test';
-import fs from 'node:fs';
-import path from 'node:path';
-
-const CAPTURES_DIR = process.env.CAPTURES_DIR || '';
-
-async function maybeCapture(page: import('@playwright/test').Page, filename: string, fullPage = false) {
-  if (!CAPTURES_DIR) return;
-  fs.mkdirSync(CAPTURES_DIR, { recursive: true });
-  await page.screenshot({ path: path.join(CAPTURES_DIR, filename), fullPage });
-}
 
 test.describe('Portfolio — contraintes, animations et responsive', () => {
-  test('1440px : intro <= 4s, skip visible à t=0, cadres bleus, visite guidée, sourire fin de page', async ({
+  test('1440px : intro <= 4s, aucune bulle superflue, cadres bleus au scroll, sourire fin de page', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -34,25 +24,18 @@ test.describe('Portfolio — contraintes, animations et responsive', () => {
     expect(initialText).not.toContain('Marseille');
     expect(initialText).not.toContain('Portrait à venir');
 
+    // Aucune barre de contrôle ni bouton "Passer l'animation"
+    await expect(page.getByTestId('animation-control-bar')).toHaveCount(0);
+    await expect(page.getByTestId('skip-animation-btn')).toHaveCount(0);
+
     // Aucun son ni balise audio
     expect(await page.locator('audio, video').count()).toBe(0);
 
     // Un seul <canvas> pour les curseurs
     await expect(page.locator('canvas')).toHaveCount(1);
 
-    // Bouton "Passer l'animation" visible dès la première seconde
-    await expect(page.getByTestId('skip-animation-btn')).toBeVisible({ timeout: 900 });
-    await page.waitForTimeout(550);
-    await maybeCapture(page, '01-intro-burst-1440.png');
-
-    // Phase de dessin des cadres bleus du Hero (~1.6s)
-    await page.waitForTimeout(1050);
-    await maybeCapture(page, '02-intro-build-1440.png');
-
     // Fin de l'intro en moins de 4s
-    await expect(page.getByTestId('intro-overlay')).toHaveCount(0, { timeout: 2400 });
-    await page.waitForTimeout(1800);
-    await maybeCapture(page, '03-hero-ready-1440.png');
+    await expect(page.getByTestId('intro-overlay')).toHaveCount(0, { timeout: 3800 });
 
     // Zéro défilement horizontal
     const overflow1440 = await page.evaluate(
@@ -60,40 +43,14 @@ test.describe('Portfolio — contraintes, animations et responsive', () => {
     );
     expect(overflow1440).toBe(false);
 
-    // Barre de contrôle : vitesse 1x -> 2x & visite guidée interrompue par geste utilisateur
-    const speedBtn = page.getByTestId('speed-toggle-btn');
-    await expect(speedBtn).toHaveText('1x');
-    await speedBtn.click();
-    await expect(speedBtn).toHaveText('2x');
-    await speedBtn.click();
-    await expect(speedBtn).toHaveText('1x');
-
-    const tourBtn = page.getByTestId('tour-toggle-btn');
-    const yBefore = await page.evaluate(() => window.scrollY);
-    await tourBtn.click();
-    await expect(tourBtn).toHaveAttribute('aria-pressed', 'true');
-    await page.waitForTimeout(500);
-    const yDuring = await page.evaluate(() => window.scrollY);
-    expect(yDuring).toBeGreaterThan(yBefore + 30);
-
-    // Interruption immédiate par un geste molette utilisateur
-    await page.mouse.wheel(0, 20);
-    await expect(tourBtn).toHaveAttribute('aria-pressed', 'false');
-
-    // Scroll vers Projets pour observer la construction des cartes
+    // Scroll vers Projets + onglet Code réel
     await page.locator('#projets').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(260);
-    await maybeCapture(page, '04-scroll-build-1440.png');
-
-    // Onglets Tracce & code réel
     await page.getByRole('tab', { name: /Code/i }).click();
     await expect(page.locator('#panel-code')).toContainText('export function haversine');
 
-    // Fin de page : sourire des curseurs + Contact + CV PDF 200
+    // Fin de page + CV PDF 200
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' }));
-    await page.waitForTimeout(1300);
-    await maybeCapture(page, '05-contact-smiley-1440.png');
-
+    await page.waitForTimeout(500);
     const pdfRes = await page.request.get('/CV-Meldi-AHISSOU.pdf');
     expect(pdfRes.status()).toBe(200);
 
@@ -110,21 +67,10 @@ test.describe('Portfolio — contraintes, animations et responsive', () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Bouton Passer l’animation révèle tout immédiatement', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('skip-animation-btn').click();
-    await expect(page.getByTestId('intro-overlay')).toHaveCount(0);
-    await expect(page.locator('canvas')).toHaveCount(0);
-    const pendingCount = await page.locator('[data-layer-state="pending"]').count();
-    expect(pendingCount).toBe(0);
-  });
-
-  test('768px (tablette) : aucun défilement horizontal et barre propre', async ({ page }) => {
+  test('768px (tablette) : aucun défilement horizontal', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3300);
-    await maybeCapture(page, '06-tablet-768.png');
+    await expect(page.getByTestId('intro-overlay')).toHaveCount(0, { timeout: 3800 });
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -141,8 +87,7 @@ test.describe('Portfolio — contraintes, animations et responsive', () => {
     expect(cursorCount).toBeGreaterThan(0);
     expect(cursorCount).toBeLessThanOrEqual(6);
 
-    await page.waitForTimeout(3300);
-    await maybeCapture(page, '07-mobile-375.png');
+    await expect(page.getByTestId('intro-overlay')).toHaveCount(0, { timeout: 3800 });
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -157,7 +102,6 @@ test.describe('Portfolio — contraintes, animations et responsive', () => {
 
     await expect(page.getByTestId('intro-overlay')).toHaveCount(0);
     await expect(page.locator('canvas')).toHaveCount(0);
-    await expect(page.getByTestId('animation-control-bar')).toHaveCount(0);
 
     const pendingCount = await page.locator('[data-layer-state="pending"]').count();
     expect(pendingCount).toBe(0);

@@ -2,7 +2,7 @@
 
 Portfolio web statique de **Meldi AHISSOU** (Développeur Fullstack, Master à l'Université de Corse, disponible pour un stage de fin d'études de 5 à 6 mois à partir de février 2027).
 
-La page se construit sous les yeux du visiteur via une nuée de curseurs colorés façon édition collaborative : intro courte (≤ 4 s), cadres de sélection bleus (`#0D99FF`) avec poignées et dimensions réelles, barre de contrôle avec visite guidée et regroupement en sourire en bas de page.
+La page se construit sous les yeux du visiteur via une nuée de curseurs colorés façon édition collaborative : intro courte (≤ 4 s), cadres de sélection bleus (`#0D99FF`) avec poignées et dimensions réelles, et regroupement en sourire en bas de page.
 
 ---
 
@@ -25,7 +25,7 @@ La page se construit sous les yeux du visiteur via une nuée de curseurs coloré
 - **Confidentialité** : aucun numéro de téléphone n'est présent dans le code ni dans [`public/CV-Meldi-AHISSOU.pdf`](public/CV-Meldi-AHISSOU.pdf).
 - **Accessibilité & performance** :
   - Tout le texte est présent dans le DOM dès le chargement (l'animation ne fait que le révéler).
-  - Bouton **« Passer l'animation »** visible dès la première seconde ; intro jouée une seule fois par session (`sessionStorage`).
+  - Intro jouée une seule fois par session (`sessionStorage`).
   - `prefers-reduced-motion: reduce` : aucune animation, page complète immédiate.
   - Mobile (`375 px`) : 6 curseurs maximum, zéro défilement horizontal.
   - Aucun son.

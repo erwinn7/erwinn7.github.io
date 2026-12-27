@@ -157,14 +157,7 @@ export interface PortfolioContent {
     domains: SkillDomain[];
   };
   animation: {
-    skip: string;
     scanning: string;
-    layersUnit: string;
-    tour: string;
-    stopTour: string;
-    replay: string;
-    close: string;
-    speedLabel: string;
   };
   contact: {
     sectionIndex: string;
@@ -651,14 +644,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     animation: {
-      skip: "Passer l'animation",
       scanning: 'Analyse de la page…',
-      layersUnit: 'calques',
-      tour: 'Visite guidée',
-      stopTour: 'Stop',
-      replay: 'Rejouer',
-      close: 'Fermer la barre',
-      speedLabel: 'Vitesse',
     },
     contact: {
       sectionIndex: '// 04.00 SEC_CONTACT',
@@ -1120,14 +1106,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     animation: {
-      skip: 'Skip animation',
       scanning: 'Scanning page…',
-      layersUnit: 'layers',
-      tour: 'Guided tour',
-      stopTour: 'Stop',
-      replay: 'Replay',
-      close: 'Close control bar',
-      speedLabel: 'Speed',
     },
     contact: {
       sectionIndex: '// 04.00 SEC_CONTACT',
