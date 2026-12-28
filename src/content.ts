@@ -208,7 +208,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     meta: {
       title: 'Meldi AHISSOU — Développeur Fullstack',
       description:
-        "Portfolio de Meldi AHISSOU, développeur fullstack en Master à l'Université de Corse. Disponible pour un stage de fin d'études de 5 à 6 mois à partir de février 2027.",
+        "Portfolio de Meldi AHISSOU, développeur fullstack en Master à l'Université de Corse, avec 3 ans d'expérience en développement web, mobile, DevOps et IA.",
     },
     nav: {
       brand: 'MELDI.',
@@ -233,9 +233,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         { text: 'Master Fullstack web & mobile', strong: true },
         { text: ' avec ' },
         { text: "3 ans d'expérience", strong: true },
-        { text: ' en développement et support IT. Je recherche un ' },
-        { text: "stage de fin d'études (5–6 mois)", strong: true },
-        { text: ' dès février 2027.' },
+        { text: ' en développement et support IT. Je conçois des applications ' },
+        { text: 'web, mobiles et IA', strong: true },
+        { text: ' fiables et prêtes pour la production.' },
       ],
       primaryCta: 'Me contacter',
       secondaryCta: 'Explorer les projets',
@@ -652,7 +652,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       titleLine1: 'Construisons votre prochain',
       titleLine2: 'projet ensemble.',
       subtitle:
-        "Disponible pour un stage de fin d'études de 5 à 6 mois à partir de février 2027 en développement fullstack web, mobile ou IA. Basé en France.",
+        'Ouvert aux échanges techniques, collaborations et opportunités en développement fullstack web, mobile ou IA. Basé en France.',
       email: 'ahissouanselme14@gmail.com',
       copyLabel: "Copier l'e-mail",
       copiedLabel: 'E-mail copié',
@@ -670,7 +670,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     meta: {
       title: 'Meldi AHISSOU — Fullstack Developer',
       description:
-        "Portfolio of Meldi AHISSOU, Fullstack Master's student at the University of Corsica with 3 years of industry experience. Seeking a 5–6 month internship from February 2027.",
+        "Portfolio of Meldi AHISSOU, Fullstack Master's student at the University of Corsica with 3 years of industry experience across web, mobile, DevOps and AI.",
     },
     nav: {
       brand: 'MELDI.',
@@ -695,9 +695,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         { text: 'Fullstack Web & Mobile Master’s', strong: true },
         { text: ' with ' },
         { text: '3 years of experience', strong: true },
-        { text: ' in software engineering and IT support. Seeking a ' },
-        { text: '5–6 month graduation internship', strong: true },
-        { text: ' starting February 2027.' },
+        { text: ' in software engineering and IT support. Building reliable, production-ready ' },
+        { text: 'web, mobile and AI', strong: true },
+        { text: ' applications.' },
       ],
       primaryCta: 'Get in touch',
       secondaryCta: 'Explore projects',
@@ -1114,7 +1114,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       titleLine1: "Let's build your next",
       titleLine2: 'product together.',
       subtitle:
-        'Available for a 5–6 month graduation internship starting February 2027 in fullstack web, mobile or AI engineering. Based in France.',
+        'Open to technical discussions, collaborations and opportunities in fullstack web, mobile or AI engineering. Based in France.',
       email: 'ahissouanselme14@gmail.com',
       copyLabel: 'Copy Email Address',
       copiedLabel: 'Email Copied',
